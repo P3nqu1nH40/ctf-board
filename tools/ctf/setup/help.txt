@@ -1,0 +1,9 @@
+CTF 本地工具箱
+  ctf new 题名           在 tools/ctf/challenges 下新建题目目录
+  ctf info 文件          查看文件类型、摘要、头部和嵌入文件签名
+  ctf scanqr 图片        读取二维码和条形码
+  ctf py [脚本]          运行独立的 Python 3.12
+  ctf 工具名 [参数]      例如 ctf exiftool sample.png
+  ctf doctor             用本地样例检查环境
+  source tools/ctf/activate  在当前终端启用全部命令，退出请用 deactivate
+更多示例见 tools/ctf/README.md

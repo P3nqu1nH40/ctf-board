@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+runtime/
+inbox/
+*.local.json
+.env
+*.zip
+.env.*
+!.env.example
+*.7z
+*.sqlite3*
+tools/ctf/runtime-linux-x86_64.tar.gz
+examples/wp/

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>CTF Board · 赛场控制台</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/wp.css">
+<script defer src="/markdown-it.js"></script>
+<script defer src="/app.js"></script>
+<script defer src="/wp.js"></script>
+</head>
+<body>
+<header>
+  <div class="shell top">
+    <div class="brand"><span class="mark" data-icon="terminal"></span>CTF Board</div>
+    <nav aria-label="主导航">
+      <button data-view="board" class="selected"><i data-icon="grid"></i>控制台</button>
+      <button data-view="archive"><i data-icon="archive"></i>解题归档</button>
+      <button data-view="logs"><i data-icon="logs"></i>运行日志</button>
+    </nav>
+    <div class="meta"><span class="source" id="source"></span><span class="signal" id="signal">连接中</span>
+      <button class="primary" id="mobile-chat"><i data-icon="chat"></i>对话</button><button class="icon" id="help" aria-label="使用帮助" title="使用帮助"><i data-icon="help"></i></button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <div id="error" role="alert" hidden></div>
+  <section id="competition" hidden aria-live="polite"></section>
+  <section id="fleet">
+    <div class="line controls">
+      <div class="line section-label"><h1>智能体状态</h1><span id="capacity"></span>
+        <button id="help-queue" hidden></button><button class="plain" id="wpQueue" hidden></button></div>
+      <div class="model-switches" role="group" aria-label="切换模型">
+        <button type="button" class="btn model-switch" id="masterModel" aria-haspopup="dialog" disabled>
+          <b>主控</b><span class="ellipsis">主控模型</span><i data-icon="chevron"></i>
+        </button>
+        <button type="button" class="btn model-switch" id="ompModel" aria-haspopup="dialog" disabled>
+          <b>OMP</b><span class="ellipsis">子智能体模型</span><i data-icon="chevron"></i>
+        </button>
+      </div>
+      <div class="line actions">
+        <span class="countdown"><i data-icon="clock"></i>下次查新 <b id="next">--:--</b></span>
+        <button class="btn" id="sync"><i data-icon="refresh"></i>立即查新</button>
+        <button class="btn primary" id="toggle"><i data-icon="pause"></i>暂停求解</button>
+      </div>
+    </div>
+    <div id="agents" class="agents"></div>
+    <div class="line overview">
+      <div class="line" id="outcomes"></div>
+      <div class="line"><button id="deadline" class="plain">设置截止时间</button>
+        <button id="alerts" aria-pressed="false" class="plain">开启求助提醒</button></div>
+    </div>
+  </section>
+
+  <div class="work">
+    <section class="panel tasks" id="tasks">
+      <div class="line panel-head"><h2><i data-icon="board" id="boardicon"></i><span id="heading">共享黑板</span></h2>
+        <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="搜索题目或发现" aria-label="搜索题目或发现" autocomplete="off"></label>
+      </div>
+      <div id="tabs" class="line"></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>题目</th><th>状态</th><th>难度</th><th>智能体</th><th>最新发现</th><th aria-label="详情"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="line foot"><span id="stats"></span><div class="line pages">
+        <button class="icon" id="prev" aria-label="上一页"><i data-icon="left"></i></button>
+        <span id="page"></span>
+        <button class="icon" id="nextPage" aria-label="下一页"><i data-icon="right"></i></button>
+      </div></div>
+    </section>
+    <section class="panel" id="logs" hidden>
+      <div class="line panel-head"><h2><i data-icon="logs"></i>运行日志</h2>
+        <label class="search"><i data-icon="search"></i><input type="search" placeholder="搜索最近 150 条事件" id="logQuery" aria-label="搜索日志"></label>
+      </div>
+      <div id="events"></div>
+    </section>
+    <aside class="panel chat" id="chat">
+      <div class="line chat-head"><h2><i data-icon="chat"></i>主控对话</h2>
+        <div class="line"><span id="masterState"></span><button id="expand" class="icon" title="展开对话" aria-label="展开对话"><i data-icon="expand"></i></button></div>
+      </div>
+      <div id="dialogue" role="log" aria-label="与主控和子智能体的消息"></div>
+      <form id="compose">
+        <div class="line sendto">
+          <label>发送至 <select id="target" aria-label="消息接收者"><option value="">主控</option></select></label>
+          <button class="plain" type="button" id="commands"><i data-icon="slash"></i>快捷指令</button>
+        </div>
+        <div class="editor">
+          <textarea id="message" aria-label="消息内容" placeholder="询问进度，或输入 / 查看指令…" maxlength="4000" rows="2" required></textarea>
+          <div class="line"><span>Enter 发送 · Shift + Enter 换行</span>
+            <button type="submit" id="send" class="primary" aria-label="发送消息" title="发送"><i data-icon="send"></i></button>
+          </div>
+        </div>
+      </form>
+      <div id="shortcuts" hidden></div>
+    </aside>
+  </div>
+  <div class="line tail"><span id="connection"></span><span id="updated"></span></div>
+</main>
+
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="line modal-head"><h2 id="modal-title"></h2><button class="icon" id="close" aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div id="modal-body"></div>
+</dialog>
+<dialog id="assistance" aria-labelledby="assist-title" aria-describedby="assist-question">
+  <div class="line modal-head">
+    <h2 id="assist-title">子智能体求助</h2>
+    <button id="assist-later" class="plain" autofocus>稍后处理</button>
+  </div>
+  <div class="assist-body">
+    <div class="line" id="assist-from"></div>
+    <p id="assist-question" class="wrap"></p>
+    <p id="assist-reason" class="wrap" hidden></p>
+    <div class="assist-options">
+      <button data-choice="master"><b>1</b><span>让主控智能体回答<small>主控查看题面和已有进展，答复后交给 OMP 继续</small></span></button>
+      <button data-choice="user" aria-expanded="false" aria-controls="assist-form"><b>2</b><span>我来回答<small>输入答案或线索，交给 OMP 核验</small></span></button>
+      <form id="assist-form" hidden>
+        <textarea id="assist-text" maxlength="4000" placeholder="写下对这个问题的回答…" aria-label="我的回答" required rows="3"></textarea>
+        <button type="submit" class="btn primary">发送并继续</button>
+      </form>
+      <button data-choice="retry"><b>3</b><span>让子智能体自己想办法<small>保留当前进度，让 OMP 尝试其他方法</small></span></button>
+    </div>
+    <div id="assist-error" role="alert" class="bad"></div>
+  </div>
+</dialog>
+<dialog id="wpPrompt" aria-labelledby="wpPromptTitle">
+  <div class="modal-head line"><h2 id="wpPromptTitle">图文 WP 待补图</h2><button id="wpLater" class="plain">稍后处理</button></div>
+  <div class="wp-prompt"><strong id="wpQuestion"></strong><p id="wpMissing"></p><p>题目已解出。补图和跳过都不会让题目重新排队。</p>
+    <div class="line"><button class="btn primary" id="wpComplete">打开 WP 补图</button><button class="btn" id="wpSkip">确认跳过缺图</button></div>
+    <p class="bad" id="wpPromptError" role="alert"></p></div>
+</dialog>
+<dialog id="studio" aria-labelledby="studioTitle">
+  <header class="line studio-top"><div><h2 id="studioTitle">图文 WP</h2><small id="wpState"></small></div>
+    <div class="line"><button class="btn" id="wpRegen">重新生成</button><button class="btn primary" id="wpSave">保存</button>
+      <button class="btn" id="wpMd">下载 MD</button><button class="btn" id="wpZip">下载 ZIP</button>
+      <button class="btn" id="wpClose">关闭</button></div></header>
+  <div id="wpInfo" role="status"></div>
+  <div class="wp-layout">
+    <section class="wp-gallery"><div class="wp-heading">截图管理 <span id="wpCount"></span></div>
+      <div class="wp-upload"><select aria-label="上传图片对应步骤" id="wpStage"></select>
+        <button id="wpUpload" class="btn">上传</button><input type="file" id="wpFile" accept="image/png,image/jpeg,image/webp" hidden></div>
+      <p class="wp-tip">可粘贴图片 · 单张最大 5 MiB<br>点击图片放大、标注或遮挡</p>
+      <div id="wpPics"></div>
+    </section>
+    <section class="wp-edit"><div class="wp-heading">Markdown <span id="wpDirty"></span></div>
+      <textarea id="wpText" spellcheck="false" maxlength="160000" aria-label="Markdown 正文"></textarea></section>
+    <section class="wp-preview"><div class="wp-heading">实时预览</div><article id="wpPreview"></article></section>
+  </div>
+</dialog>
+<dialog id="wpZoom" aria-label="查看与处理截图">
+  <div class="line studio-top"><span id="zoomTitle"></span>
+    <div class="line"><select id="wpDraw" aria-label="框选操作"><option value="masks">遮挡</option><option value="highlight">红框</option><option value="crop">裁剪</option></select>
+      <button class="btn" id="wpReset">清除框选</button><button class="btn primary" id="wpApply">应用标注</button><button class="btn" id="wpDismiss">关闭</button>
+    </div></div>
+  <p class="wp-tip">在原图上拖动框选。可多次遮挡，支持一个红框和一个裁剪区域。应用后保存为新版本。</p>
+  <canvas id="wpCanvas"></canvas><p id="wpZoomError" class="bad" role="alert"></p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

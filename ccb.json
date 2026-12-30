@@ -1,0 +1,38 @@
+{
+  "state": "runtime/ccb",
+  "workers": 5,
+  "poll_seconds": 300,
+  "slice_seconds": 600,
+  "turn_timeout": 120,
+  "turn_interval": 15,
+  "master_timeout": 45,
+  "codex": "codex",
+  "omp": "node_modules/.bin/omp",
+  "categories": [
+    "misc",
+    "puzzle",
+    "logic",
+    "trivia",
+    "data",
+    "warmup",
+    "签到",
+    "杂项",
+    "逻辑",
+    "数据分析"
+  ],
+  "manifest": "inbox/tasks.json",
+  "contest": true,
+  "omp_execution": false,
+  "preprocess": true,
+  "stall_rounds": 3,
+  "closing_seconds": 900,
+  "codex_models": [
+    "gpt-5.4",
+    "gpt-5.4-mini",
+    "gpt-5.2"
+  ],
+  "omp_models": [
+    "deepseek/deepseek-flash",
+    "deepseek/deepseek-v4-pro"
+  ]
+}

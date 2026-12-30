@@ -1,0 +1,12 @@
+{
+  "numbers": {
+    "source": "numbers.c",
+    "points": ["summarize", "main"],
+    "description": "统计空格或换行分隔的有符号整数，summarize 入口可检查 count、total。"
+  },
+  "lines": {
+    "source": "lines.c",
+    "points": ["report", "main"],
+    "description": "统计字节数和文本行数，report 入口可检查 bytes、lines 和 last。"
+  }
+}

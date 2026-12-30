@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -e
+base=$(cd -P -- "$(dirname -- "$(realpath -e -- "$0")")" && pwd)
+case "${1:-help}" in
+  -h|--help|help)
+    cat "$base/setup/help.txt"
+    exit 0 ;;
+  new)
+    if [[ $# != 2 || -z "$2" || "$2" == */* || "$2" == .* || "$2" == *$'\n'* || "$2" == *$'\r'* || "$2" == *\\* ]]; then
+      echo '请使用 ctf new 题名，题名不能包含路径分隔符或以点开头。' >&2
+      exit 2
+    fi
+    dir="$base/challenges/$2"
+    mkdir -p -m 700 -- "$base/challenges"
+    mkdir -m 700 -- "$dir"
+    mkdir -- "$dir/files" "$dir/out"
+    printf '# %s\n\n' "$2" > "$dir/notes.md"
+    printf 'cd %q\n' "$dir"
+    exit 0 ;;
+esac
+source "$base/activate"
+case "$1" in
+  py) shift; exec "$VIRTUAL_ENV/bin/python" "$@" ;;
+  doctor) exec "$VIRTUAL_ENV/bin/python" -I -B "$base/setup/doctor.py" ;;
+  scanqr) shift; exec "$VIRTUAL_ENV/bin/python" -I -B "$base/setup/scanqr.py" "$@" ;;
+  info)
+    if [[ $# != 2 || ! -f "$2" ]]; then echo '用法为 ctf info 文件' >&2; exit 2; fi
+    path=$(realpath -e -- "$2")
+    file -- "$path"
+    sha256sum -- "$path"
+    xxd -l 64 "$path"
+    exec binwalk "$path" ;;
+  *) exec -- "$@" ;;
+esac

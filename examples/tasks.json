@@ -1,0 +1,9 @@
+[
+  {
+    "id": "sample-01",
+    "name": "颜色表",
+    "category": "puzzle",
+    "description": "colors.txt 的第二行写着哪个英文颜色名？从 1 开始计数。",
+    "attachments": ["colors.txt"]
+  }
+]

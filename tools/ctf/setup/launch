@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -eu
+root="$(cd -P -- "$(dirname -- "$0")/.." && pwd)"
+tool=${0##*/}
+usr="$root/native/usr"
+case "$tool" in
+  cc|gcc|c++|g++|cpp)
+    case "$tool" in cc) tool=gcc;; c++) tool=g++;; esac
+    sys="$root/compiler"
+    export LD_LIBRARY_PATH="$sys/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    exec "$sys/usr/bin/$tool" --sysroot="$sys" -B"$sys/usr/bin/" "$@" ;;
+  tshark|capinfos|editcap|mergecap|text2pcap|captype|reordercap|jq|rg|sqlite3|file)
+    prefix="$root/modern"
+    case "$tool" in
+      file) export MAGIC="$prefix/usr/share/misc/magic.mgc" ;;
+      jq|rg|sqlite3) ;;
+      *) export WIRESHARK_DATA_DIR="$prefix/usr/share/wireshark"
+         export WIRESHARK_PLUGIN_DIR="$prefix/usr/lib/wireshark/plugins" ;;
+    esac
+    exec "$prefix/lib/ld-musl-x86_64.so.1" --library-path "$prefix/usr/lib:$prefix/lib" "$prefix/usr/bin/$tool" "$@" ;;
+  gdb)
+    # Keep the debugger's libraries out of the debugged process.
+    exec /lib64/ld-linux-x86-64.so.2 --library-path "$usr/lib/x86_64-linux-gnu" "$usr/bin/gdb" --data-directory="$usr/share/gdb" "$@" ;;
+  make|tree|zip|unzip|zipinfo|pngcheck) exec "$usr/bin/$tool" "$@" ;;
+  foremost)
+    case " $* " in *" -c "*) ;; *) set -- -c "$root/native/etc/foremost.conf" "$@";; esac ;;
+esac
+export LD_LIBRARY_PATH="$usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$usr/bin/$tool" "$@"

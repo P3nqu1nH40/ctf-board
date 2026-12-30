@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+if [[ -z ${BASH_VERSION:-} || ${BASH_SOURCE[0]} == "$0" ]]; then
+    echo '请在 Bash 中运行 source tools/ctf/activate' >&2
+    exit 2
+fi
+_ctf_board_dir=$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || return 1
+_ctf_board_env=$(/usr/bin/python3 -I -B "$_ctf_board_dir/install.py") || return 1
+source "$_ctf_board_env/venv/bin/activate" || return 1
+export PATH="$_ctf_board_dir:$_ctf_board_env/bin:$PATH"
+unset _ctf_board_dir _ctf_board_env
+hash -r

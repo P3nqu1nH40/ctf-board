@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="316" height="56" viewBox="0 0 316 56" role="img" aria-labelledby="title">
+  <title id="title">CTF Board · 五个工作槽位</title>
+  <!-- The shapes and colours are shared with bot() in ctfboard/ui/app.js and .tone1–5 in style.css. -->
+  <path d="M24 28H292" stroke="#838caa" stroke-opacity=".7" stroke-width="2" stroke-dasharray="3 4"/>
+  <g transform="translate(2 3)">
+    <rect width="48" height="48" rx="13" fill="#14192a"/>
+    <rect width="48" height="48" rx="13" fill="#ae98ff" fill-opacity=".09" stroke="#ae98ff" stroke-opacity=".62"/>
+    <g transform="translate(8 8) scale(2)" shape-rendering="crispEdges" fill="#ae98ff">
+      <path d="M7 1h2v3h3v1h2v2h1v4h-2v2h-2v2H9v-2H7v2H5v-2H3v-2H1V7h1V5h2V4h3z"/>
+      <path d="M4 7h2v3H4z M10 7h2v3h-2z" fill="#14192a"/>
+    </g>
+    <circle cx="44" cy="44" r="5" fill="#51dfb2" stroke="#14192a" stroke-width="2"/>
+  </g>
+  <g transform="translate(68 3)">
+    <rect width="48" height="48" rx="13" fill="#14192a"/>
+    <rect width="48" height="48" rx="13" fill="#60d3c8" fill-opacity=".09" stroke="#60d3c8" stroke-opacity=".62"/>
+    <g transform="translate(8 8) scale(2)" shape-rendering="crispEdges" fill="#60d3c8">
+      <path d="M2 2h2v2h2v1h4V4h2V2h2v4h1v6h-2v2h-2v-2H5v2H3v-2H1V6h1z"/>
+      <path d="M4 7h3v2H4z M9 7h3v2H9z" fill="#14192a"/>
+    </g>
+    <circle cx="44" cy="44" r="5" fill="#51dfb2" stroke="#14192a" stroke-width="2"/>
+  </g>
+  <g transform="translate(134 3)">
+    <rect width="48" height="48" rx="13" fill="#14192a"/>
+    <rect width="48" height="48" rx="13" fill="#85b4ff" fill-opacity=".09" stroke="#85b4ff" stroke-opacity=".62"/>
+    <g transform="translate(8 8) scale(2)" shape-rendering="crispEdges" fill="#85b4ff">
+      <path d="M5 2h6v2h2v2h2v6h-2v2H3v-2H1V6h2V4h2z"/>
+      <path d="M4 7h8v4H4z" fill="#14192a"/>
+      <path d="M5 8h2v2H5z M9 8h2v2H9z"/>
+    </g>
+    <circle cx="44" cy="44" r="5" fill="#51dfb2" stroke="#14192a" stroke-width="2"/>
+  </g>
+  <g transform="translate(200 3)">
+    <rect width="48" height="48" rx="13" fill="#14192a"/>
+    <rect width="48" height="48" rx="13" fill="#ffb471" fill-opacity=".09" stroke="#ffb471" stroke-opacity=".62"/>
+    <g transform="translate(8 8) scale(2)" shape-rendering="crispEdges" fill="#ffb471">
+      <path d="M2 3h2v2h8V3h2v3h1v6h-2v2h-2v-2H5v2H3v-2H1V6h1z"/>
+      <path d="M3 7h3v1h1v2H4V9H3z M13 7h-3v1H9v2h3V9h1z" fill="#14192a"/>
+    </g>
+    <circle cx="44" cy="44" r="5" fill="#51dfb2" stroke="#14192a" stroke-width="2"/>
+  </g>
+  <g transform="translate(266 3)">
+    <rect width="48" height="48" rx="13" fill="#14192a"/>
+    <rect width="48" height="48" rx="13" fill="#ed90c8" fill-opacity=".09" stroke="#ed90c8" stroke-opacity=".62"/>
+    <g transform="translate(8 8) scale(2)" shape-rendering="crispEdges" fill="#ed90c8">
+      <path d="M4 3h8v2h2v2h2v4h-2v2h-2v2h-2v-2H6v2H4v-2H2v-2H0V7h2V5h2z"/>
+      <path d="M4 7h2v3H4z M10 7h2v3h-2z M7 10h2v1H7z" fill="#14192a"/>
+    </g>
+    <circle cx="44" cy="44" r="5" fill="#51dfb2" stroke="#14192a" stroke-width="2"/>
+  </g>
+</svg>

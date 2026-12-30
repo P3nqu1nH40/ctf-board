@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>赛场黑板 · 主控 × OMP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f7;color:#172c3e;font:15px/1.55 system-ui,sans-serif}
+main{max-width:1440px;margin:auto;padding:4vw}header,.tools,summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:24px}h1{font-size:30px;letter-spacing:1px;margin:4px 0}
+small{display:block;font-size:12px;color:#667886;font-weight:500}header b{color:#146e67}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.slot,article,aside{border-radius:14px;background:white;border:1px solid #dfe6eb;padding:20px;min-width:0}
+.slot b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 0}
+.busy{background:#15394a;color:white}.busy small{color:#abdad8}
+section{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:18px;margin-top:24px;align-items:start}
+h2{font-size:18px;margin:0 0 14px}.tools{gap:6px;margin-bottom:18px}
+input,button{font:inherit;font-size:13px;color:inherit;background:#eff3f7;border:0;border-radius:7px;padding:8px 12px}
+button{cursor:pointer}button.active{background:#143b4f;color:white}input{min-width:100px;flex:1}
+summary{display:grid;grid-template-columns:66px 1fr 78px 64px;font-size:14px;cursor:pointer;list-style:none}
+summary b,li,.inside{overflow-wrap:anywhere}summary b{font-size:16px}.pill{border-radius:8px;text-align:center;padding:4px}
+.new{background:#e9eff6;color:#416586}.open{color:#934d00;background:#fff0d7}.done{color:#116558;background:#d7f3e9}
+details{border-top:1px solid #e8edf0;padding:16px 0}.inside{padding:16px;background:#f6f9fb;margin-top:14px;border-radius:10px}
+ol,ul{padding:0;list-style:none;margin:0}li{border-left:2px solid #ccd9e4;padding-left:12px;margin:14px 0}
+p{white-space:pre-wrap;margin:4px 0}aside ul{max-height:65vh;overflow:auto;font-size:14px}
+@media(max-width:880px){section{grid-template-columns:1fr}article{padding:14px}}
+@media(max-width:540px){summary{grid-template-columns:60px 1fr}main{padding:14px}.slot{padding:14px}}
+</style></head>
+<body><main>
+<header><div><b>CODEX　×　OMP</b><h1>赛场黑板</h1></div>
+<div><b>$state</b><small>上次更新 $updated　·　每 15 秒刷新视图</small></div></header>
+<div class="slots">$slots</div>
+<section><article><h2>题目与发现</h2><div class="tools">
+<button class="active" data-filter="">全部 <strong>$total</strong></button>$counts
+<input type="search" placeholder="搜索题名、题号、发现" aria-label="搜索"></div>
+$rows</article><aside><h2>主控动态</h2><ul>$stream</ul></aside></section>
+</main><script>
+const search=document.querySelector('input'), buttons=[...document.querySelectorAll('button')];
+const rows=[...document.querySelectorAll('details')];
+let mode='';
+function filter(m){
+ mode=m;
+ buttons.forEach(b=>b.classList.toggle('active',b.dataset.filter===mode));
+ rows.forEach(r=>r.hidden=!!((mode&&r.dataset.status!==mode)||!r.textContent.toLowerCase().includes(search.value.toLowerCase())));
+}
+buttons.forEach(b=>b.onclick=()=>filter(b.dataset.filter));search.oninput=()=>filter(mode);
+try{
+ const state=JSON.parse(sessionStorage.getItem(location.pathname)||'{}');
+ search.value=state.query||'';filter(state.mode||'');
+ rows.forEach(r=>r.open=(state.expanded||[]).includes(r.id));
+}catch{}
+setInterval(()=>{
+ if(document.activeElement===search||String(getSelection()))return;
+ try{sessionStorage.setItem(location.pathname,JSON.stringify({query:search.value,mode,expanded:rows.filter(r=>r.open).map(r=>r.id)}))}catch{}
+ location.reload();
+},15000);
+</script></body></html>
